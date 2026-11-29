@@ -69,3 +69,7 @@ Testing/
 
 c_cpp_properties.json
 include/imgui
+
+*.ini
+
+.DS_Store
