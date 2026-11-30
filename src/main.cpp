@@ -10,6 +10,8 @@
 #endif
 #include <GLFW/glfw3.h> // Will drag system OpenGL headers
 
+// CREDIT: the boilerplate code from ImGUI Examples: 
+
 static void glfw_error_callback(int error, const char* description)
 {
     fprintf(stderr, "GLFW Error %d: %s\n", error, description);
@@ -19,8 +21,7 @@ static void glfw_error_callback(int error, const char* description)
 int main(int, char**)
 {
     glfwSetErrorCallback(glfw_error_callback);
-    if (!glfwInit())
-        return 1;
+    if (!glfwInit()) return 1;
 
     // Select GL version + let the backend select a GLSL version
     const char* glsl_version = nullptr;
@@ -50,9 +51,9 @@ int main(int, char**)
 
     // Create window with graphics context
     float main_scale = ImGui_ImplGlfw_GetContentScaleForMonitor(glfwGetPrimaryMonitor()); // Valid on GLFW 3.3+ only
-    GLFWwindow* window = glfwCreateWindow((int)(1280 * main_scale), (int)(800 * main_scale), "Dear ImGui GLFW+OpenGL3 example", nullptr, nullptr);
-    if (window == nullptr)
-        return 1;
+    // GLFWwindow* window = glfwCreateWindow((int)(1280 / 1.5 * main_scale), (int)(800 / 1.5 * main_scale), "Simple Static Analysis", nullptr, nullptr);
+    GLFWwindow* window = glfwCreateWindow(1, 1, "Simple Static Analysis", nullptr, nullptr);
+    if (window == nullptr) return 1;
     glfwMakeContextCurrent(window);
     glfwSwapInterval(1); // Enable vsync
 
@@ -109,8 +110,6 @@ int main(int, char**)
     //IM_ASSERT(font != nullptr);
 
     // Our state
-    bool show_demo_window = true;
-    bool show_another_window = false;
     ImVec4 clear_color = ImVec4(0.45f, 0.55f, 0.60f, 1.00f);
 
     // Main loop
@@ -132,45 +131,44 @@ int main(int, char**)
         ImGui_ImplOpenGL3_NewFrame();
         ImGui_ImplGlfw_NewFrame();
         ImGui::NewFrame();
-
-        // 1. Show the big demo window (Most of the sample code is in ImGui::ShowDemoWindow()! You can browse its code to learn more about Dear ImGui!).
-        if (show_demo_window)
-            ImGui::ShowDemoWindow(&show_demo_window);
-
-        // 2. Show a simple window that we create ourselves. We use a Begin/End pair to create a named window.
+         ImGui::SetNextWindowSize(ImVec2({1280.0f / 1.5f * main_scale, 800.0f / 1.5f * main_scale}));
         {
-            static float f = 0.0f;
-            static int counter = 0;
-
-            ImGui::Begin("Hello, world!");                          // Create a window called "Hello, world!" and append into it.
-
-            ImGui::Text("This is some useful text.");               // Display some text (you can use a format strings too)
-            ImGui::Checkbox("Demo Window", &show_demo_window);      // Edit bools storing our window open/close state
-            ImGui::Checkbox("Another Window", &show_another_window);
-
-            ImGui::SliderFloat("float", &f, 0.0f, 1.0f);            // Edit 1 float using a slider from 0.0f to 1.0f
-            ImGui::ColorEdit3("clear color", (float*)&clear_color); // Edit 3 floats representing a color
-
-            if (ImGui::Button("Button"))                            // Buttons return true when clicked (most widgets return true when edited/activated)
-                counter++;
-            ImGui::SameLine();
-            ImGui::Text("counter = %d", counter);
-
-            ImGui::Text("Application average %.3f ms/frame (%.1f FPS)", 1000.0f / io.Framerate, io.Framerate);
+            ImGui::Begin("Static Analysis");
+            ImGuiTabBarFlags tab_bar_flags = ImGuiTabBarFlags_None;
+            if (ImGui::BeginTabBar("MyTabBar", tab_bar_flags))
+            {
+                if (ImGui::BeginTabItem("Upload"))
+                {
+                    ImGui::Text("Info About this tool tab!\nblah blah blah blah blah");
+                    ImGui::Text("Upload File Button");
+                    ImGui::EndTabItem();
+                }
+                // if { Active File } ->
+                if (ImGui::BeginTabItem("Handbook"))
+                {
+                    ImGui::Text("This is the Handbook tab!\n Rating of 1-5");
+                    ImGui::EndTabItem();
+                }
+                if (ImGui::BeginTabItem("Virus Total")) 
+                {
+                    ImGui::EndTabItem();
+                }
+                if (ImGui::BeginTabItem("Strings/Imports")) 
+                {
+                    ImGui::EndTabItem();
+                }
+                if (ImGui::BeginTabItem("File Info"))
+                {
+                    ImGui::EndTabItem();
+                }
+                ImGui::EndTabBar();
+            }
+            ImGui::Separator();
             ImGui::End();
         }
 
-        // 3. Show another simple window.
-        if (show_another_window)
-        {
-            ImGui::Begin("Another Window", &show_another_window);   // Pass a pointer to our bool variable (the window will have a closing button that will clear the bool when clicked)
-            ImGui::Text("Hello from another window!");
-            if (ImGui::Button("Close Me"))
-                show_another_window = false;
-            ImGui::End();
-        }
 
-        // Rendering
+        // rendering
         ImGui::Render();
         int display_w, display_h;
         glfwGetFramebufferSize(window, &display_w, &display_h);
@@ -192,9 +190,7 @@ int main(int, char**)
 
         glfwSwapBuffers(window);
     }
-#ifdef __EMSCRIPTEN__
-    EMSCRIPTEN_MAINLOOP_END;
-#endif
+
 
     // Cleanup
     ImGui_ImplOpenGL3_Shutdown();

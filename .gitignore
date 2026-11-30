@@ -71,5 +71,9 @@ c_cpp_properties.json
 include/imgui
 
 *.ini
+imgui.ini
 
 .DS_Store
+
+# personal testing/compiler include
+DONTINCLUDE
