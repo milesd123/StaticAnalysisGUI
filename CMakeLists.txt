@@ -29,6 +29,7 @@ target_include_directories(imgui PUBLIC
 )
 
 add_executable(static
+    src/boilerplate.cpp # must define this first lol for version #defines
     src/main.cpp
 )
 
