@@ -21,6 +21,8 @@ int main(int, char**)
     ImVec4 clear_color = ImVec4(0.45f, 0.55f, 0.60f, 1.00f);
     ImGuiIO& io = ImGui::GetIO();
     bool activeFile = false;
+    std::string filePathName;
+    std::string filePath;
 
     // Main loop
     while (!glfwWindowShouldClose(window))
@@ -81,7 +83,29 @@ int main(int, char**)
                     ImGui::Text(" Upload a file to be statically analyzed. It will not be run here, and you should NOT run it if you are");
                     ImGui::Text(" Uncertain of its functionality or capabilities");
                     ImGui::Separator();
-                    ImGui::Text("Upload File Button");
+
+                    if (ImGui::Button("Open File Dialog")) {
+                        IGFD::FileDialogConfig config;
+                        config.path = ".";
+                        ImGuiFileDialog::Instance()->openDialog("ChooseFileDlgKey", "Choose File", ".*", config);
+                    }
+
+                    // display
+                    if (ImGuiFileDialog::Instance()->display(
+                        "ChooseFileDlgKey",
+                        ImGuiWindowFlags_None,
+                        ImVec2(800, 500),   // Minimum size
+                        ImVec2(1200, 800)   // Maximum size
+                    )){
+                        if (ImGuiFileDialog::Instance()->isOk()) { // action if OK
+                            filePathName = ImGuiFileDialog::Instance()->getFilePathName();
+                            filePath = ImGuiFileDialog::Instance()->getCurrentPath();
+                        // action
+                        }
+                        
+                        // close
+                        ImGuiFileDialog::Instance()->close();
+                    }
                     
                     ImGui::EndTabItem();
                 }
