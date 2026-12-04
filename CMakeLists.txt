@@ -1,10 +1,11 @@
-cmake_minimum_required(VERSION 3.20)
 include(FetchContent)
 
+cmake_minimum_required(VERSION 3.20)
 project(static VERSION 1.0 LANGUAGES CXX)
-
 set(CMAKE_CXX_STANDARD 23)
 
+
+# IMGUI
 set(IMGUI_VERSION 1.93.1)
 FetchContent_Declare(
     imgui
@@ -28,12 +29,26 @@ target_include_directories(imgui PUBLIC
     include/imgui/
 )
 
-add_executable(static
+# IMGUI file dialog/explorer
+FetchContent_Declare(
+    filedialog
+    GIT_REPOSITORY https://github.com/aiekick/ImGuiFileDialog.git
+)
+
+FetchContent_MakeAvailable(filedialog)
+
+target_link_libraries(ImGuiFileDialog PUBLIC
+    imgui
+)
+
+
+
+add_executable(app
     src/boilerplate.cpp # must define this first lol for version #defines
     src/main.cpp
 )
 
-target_compile_definitions(static PRIVATE
+target_compile_definitions(app PRIVATE
     
 )
 
@@ -41,7 +56,10 @@ find_package(OpenGL REQUIRED)
 find_package(glfw3 CONFIG REQUIRED)
 
 # Link GLFW
-target_link_libraries(static PRIVATE imgui)
+target_link_libraries(app PRIVATE 
+    imgui
+    ImGuiFileDialog
+)
 target_link_libraries(imgui PUBLIC
     glfw
     OpenGL::GL

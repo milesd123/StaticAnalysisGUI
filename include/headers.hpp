@@ -15,6 +15,9 @@
     #include <GLES2/gl2.h>
 #endif
 
+// imgui file dialog
+#include "ImGuiFileDialog.h"
+
 // project specific
 #include "boilerplate.hpp"
 

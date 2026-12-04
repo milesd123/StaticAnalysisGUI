@@ -1,15 +1,13 @@
-/**
- * 
- * ImGUI Initialization code 
- */
-
 #include "../include/boilerplate.hpp"
-
+/**
+ * ImGui & OpenGL Configuration & Initialization
+ */
 static void glfw_error_callback(int error, const char* description)
 {
     fprintf(stderr, "GLFW Error %d: %s\n", error, description);
 }
 
+// Set the opengl version.
 bool configure_opengl()
 {
 
@@ -43,6 +41,8 @@ bool configure_opengl()
     return true;
 }
 
+// Configure ImGui
+//
 // returns: true, filling the supplied GLFWwindow, or false on failure
 // code taken from the ImGui library examples
 std::optional<std::tuple<float, GLFWwindow*>> init_cfg_gui()
@@ -66,8 +66,8 @@ std::optional<std::tuple<float, GLFWwindow*>> init_cfg_gui()
 
     // Setup Dear ImGui style
     ImGuiStyle& style = ImGui::GetStyle();
-    ImGui::StyleColorsDark();
-    //ImGui::StyleColorsLight();
+    // ImGui::StyleColorsDark();
+    ImGui::StyleColorsLight();
     //style.FontSizeBase = 16.0f;           // Default to 13.0f when unspecified, which allows crisp legacy font for non-4K screens.
     style.FrameRounding = 3.0f;
     style.GrabRounding = 3.0f;
