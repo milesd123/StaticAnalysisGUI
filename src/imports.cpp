@@ -1,4 +1,5 @@
 #include "../include/imports.hpp"
+#include "../include/tabs.hpp"
 
 #include <imgui.h>
 #include <elfio/elfio.hpp>
@@ -196,5 +197,14 @@ void Imports::Display() const
         }
 
         ImGui::EndTable();
+    }
+
+    if(fileFormat == "Windows PE")
+    {
+        IMPORTS_TAB_PE
+    }
+    else
+    {
+        IMPORTS_TAB_ELF
     }
 }

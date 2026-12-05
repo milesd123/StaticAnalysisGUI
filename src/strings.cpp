@@ -1,5 +1,6 @@
 #include "../include/strings.hpp"
 #include "../include/utils.hpp"
+#include "../include/tabs.hpp"
 #include <imgui.h>
 #include <elfio/elfio.hpp>
 #include <pe-parse/parse.h>
@@ -159,5 +160,7 @@ void Strings::Display() const
     }
 
     ImGui::Separator();
+
+    STRINGS_TAB_TEXT
 
 }
