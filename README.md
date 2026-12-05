@@ -4,7 +4,7 @@ Ubuntu static analysis GUI tool with DearImGUI
 ## Dependencies
 ### Linux(Ubuntu 26)
 ```
-sudo apt install -y cmake, libglfw3-dev
+sudo apt install -y cmake libglfw3-dev libicu-dev
 ```
 
 ## Installation

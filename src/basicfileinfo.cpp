@@ -239,7 +239,7 @@ void BasicFileInfo::PopulateFields(std::string_view sv)
         const auto mtime = fs::last_write_time(path, ec);
         if (!ec)
         {
-                const auto sys = std::chrono::st<std::chrono::system_clock>(mtime);
+                const auto sys = std::chrono::clock_cast<std::chrono::system_clock>(mtime);
                 modifiedTime = FormatTime(std::chrono::system_clock::to_time_t(sys), false);
         
         }
