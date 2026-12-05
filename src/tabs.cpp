@@ -23,8 +23,8 @@ void GetFileViaButton(File& file)
     if (dialog->Display(
         "ChooseFileDlgKey",
         ImGuiWindowFlags_None,
-        ImVec2(800, 500),
-        ImVec2(1200, 800)
+        ImVec2(200, 300),
+        ImVec2(800, 400)
     ))
     {
         if (dialog->IsOk())

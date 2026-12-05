@@ -48,7 +48,7 @@ bool configure_opengl()
 std::optional<std::tuple<float, GLFWwindow*>> init_cfg_gui()
 {
     float main_scale = ImGui_ImplGlfw_GetContentScaleForMonitor(glfwGetPrimaryMonitor()); // Valid on GLFW 3.3+ only
-    GLFWwindow* window = glfwCreateWindow(1, 1, "Simple Static Analysis", nullptr, nullptr);
+    GLFWwindow* window = glfwCreateWindow(.8f * 1080.f * main_scale, .8f * 600.0f * main_scale, "Simple Static Analysis", nullptr, nullptr);
     if (window == nullptr) return std::nullopt;
     glfwMakeContextCurrent(window);
     glfwSwapInterval(1); // Enable vsync
@@ -59,8 +59,8 @@ std::optional<std::tuple<float, GLFWwindow*>> init_cfg_gui()
     ImGuiIO& io = ImGui::GetIO(); (void)io;
     io.ConfigFlags |= ImGuiConfigFlags_NavEnableKeyboard;     // Enable Keyboard Controls
     io.ConfigFlags |= ImGuiConfigFlags_NavEnableGamepad;      // Enable Gamepad Controls
-    io.ConfigFlags |= ImGuiConfigFlags_DockingEnable;         // Enable Docking
-    io.ConfigFlags |= ImGuiConfigFlags_ViewportsEnable;       // Enable Multi-Viewport / Platform Windows
+    io.ConfigFlags &= ~ImGuiConfigFlags_DockingEnable;         // Enable Docking
+    io.ConfigFlags &= ~ImGuiConfigFlags_ViewportsEnable;       // Enable Multi-Viewport / Platform Windows
     //io.ConfigViewportsNoAutoMerge = true;
     //io.ConfigViewportsNoTaskBarIcon = true;
 
