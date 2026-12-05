@@ -4,7 +4,6 @@ cmake_minimum_required(VERSION 3.20)
 project(static VERSION 1.0 LANGUAGES CXX)
 set(CMAKE_CXX_STANDARD 23)
 
-
 # IMGUI
 set(IMGUI_VERSION 1.93.1)
 FetchContent_Declare(
@@ -12,7 +11,6 @@ FetchContent_Declare(
     URL https://github.com/ocornut/imgui/archive/refs/tags/v${IMGUI_VERSION}-docking.tar.gz
 )
 FetchContent_MakeAvailable(imgui)
-
 add_library(imgui STATIC 
     ${imgui_SOURCE_DIR}/imgui.cpp
     ${imgui_SOURCE_DIR}/imgui_demo.cpp
@@ -61,12 +59,12 @@ FetchContent_MakeAvailable(pe-parse)
 target_compile_options(pe-parse PRIVATE -Wno-deprecated-declarations) #hehe
 
 
-# translatio n units
+# translation units
 add_executable(app
 src/basicfileinfo.cpp
 src/imports.cpp
 src/strings.cpp
-
+src/hash.cpp
 src/file.cpp
 src/tabs.cpp
 src/boilerplate.cpp 
@@ -77,10 +75,10 @@ target_compile_definitions(app PRIVATE
     GL_SILENCE_DEPRECATION
 )
 
+#link
 find_package(OpenGL REQUIRED)
 find_package(glfw3 CONFIG REQUIRED)
 
-# Link GLFW
 target_link_libraries(app PRIVATE 
     imgui
     ImGuiFileDialog
@@ -90,8 +88,6 @@ target_link_libraries(app PRIVATE
 target_link_libraries(imgui PUBLIC
     glfw
     OpenGL::GL
-
-    
 )
 
 

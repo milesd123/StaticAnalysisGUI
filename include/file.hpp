@@ -3,6 +3,7 @@
 #include "basicfileinfo.hpp"
 #include "imports.hpp"
 #include "strings.hpp"
+#include "hash.hpp"
 
 class File{
 public:
@@ -13,6 +14,7 @@ public:
     Imports imports;
     Strings strings;
     BasicFileInfo basicFileInfo;
+    Hash hash;
     
     void Diagnose();
 };

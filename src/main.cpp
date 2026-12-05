@@ -87,6 +87,11 @@ int main()
                         ImGui::EndTabItem();
                     }
 
+                    if (ImGui::BeginTabItem("Hash & VirusTotal")) 
+                    {
+                        currentFile.hash.Display();
+                        ImGui::EndTabItem();
+                    }
                 }
                 
                 ImGui::EndTabBar();

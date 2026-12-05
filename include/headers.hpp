@@ -7,4 +7,5 @@
 #include "strings.hpp"
 #include "tabs.hpp"
 #include "boilerplate.hpp"
+#include "hash.hpp"
 
