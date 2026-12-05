@@ -1,5 +1,8 @@
 #pragma once
-#include "headers.hpp"
+#include <optional>
+#include <tuple>
+#include <stdio.h>
+#include "imgui_headers.hpp"
 
 bool configure_opengl();
 

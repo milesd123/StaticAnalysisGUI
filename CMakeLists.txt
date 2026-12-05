@@ -33,6 +33,7 @@ target_include_directories(imgui PUBLIC
 FetchContent_Declare(
     filedialog
     GIT_REPOSITORY https://github.com/aiekick/ImGuiFileDialog.git
+    GIT_TAG        v0.6.8
 )
 
 FetchContent_MakeAvailable(filedialog)
@@ -41,15 +42,39 @@ target_link_libraries(ImGuiFileDialog PUBLIC
     imgui
 )
 
+# elfio for elf files
+include(FetchContent)
+FetchContent_Declare(
+    elfio
+    GIT_REPOSITORY https://github.com/serge1/ELFIO.git
+    GIT_TAG        Release_3.12
+)
+FetchContent_MakeAvailable(elfio)
+
+# pe-parse for windows exes
+FetchContent_Declare(
+  pe-parse
+  GIT_REPOSITORY https://github.com/trailofbits/pe-parse.git
+  GIT_TAG        v2.1.1 # or master
+)
+FetchContent_MakeAvailable(pe-parse)
+target_compile_options(pe-parse PRIVATE -Wno-deprecated-declarations) #hehe
 
 
+# translatio n units
 add_executable(app
-    src/boilerplate.cpp # must define this first lol for version #defines
-    src/main.cpp
+src/basicfileinfo.cpp
+src/imports.cpp
+src/strings.cpp
+
+src/file.cpp
+src/tabs.cpp
+src/boilerplate.cpp 
+src/main.cpp
 )
 
 target_compile_definitions(app PRIVATE
-    
+    GL_SILENCE_DEPRECATION
 )
 
 find_package(OpenGL REQUIRED)
@@ -59,10 +84,14 @@ find_package(glfw3 CONFIG REQUIRED)
 target_link_libraries(app PRIVATE 
     imgui
     ImGuiFileDialog
+    elfio::elfio
+    pe-parse
 )
 target_link_libraries(imgui PUBLIC
     glfw
     OpenGL::GL
+
+    
 )
 
 
