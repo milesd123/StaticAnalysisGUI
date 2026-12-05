@@ -164,11 +164,10 @@ void Strings::PopulateFields(std::string_view path)
 // Display
 void Strings::Display() const
 {
-    ImGui::TextDisabled("%s", status.c_str());
-
-    ImGui::Text("Format: %s", fileFormat.c_str());
-
-    if (isPlainText) return;
+    if (isPlainText) {
+        ImGui::Text("Plaintext File is all strings!");
+        return;
+    }
 
     ImGui::Separator();
 
